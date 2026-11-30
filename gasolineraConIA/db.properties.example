@@ -1,0 +1,17 @@
+# Copia este fichero como db.properties y ajusta los valores.
+# db.properties está ignorado por Git: no metas credenciales reales en el repositorio.
+#
+# Fase 1: la conexión heredada sigue apuntando a gasolineraSQL, que es la base que
+# usan ManejarMySQLCliente, ManejarMySQLPago e inicializarBaseDatos().
+# gasolinera_tienda queda reservada para los scripts SQL y los DAOs de la Fase 2.
+db.url=jdbc:mysql://localhost:3306/gasolineraSQL
+db.usuario=usuario_ejemplo
+db.clave=clave_ejemplo
+
+# Fase 2 (solo documentación, el código todavía no la usa):
+# db.url.tienda=jdbc:mysql://localhost:3306/gasolinera_tienda
+
+# Driver: la ruta actual del jar es la que aporta el plugin DBNavigator de IntelliJ
+# (mysql-connector-j-26.10.0). Esa ruta puede no existir en otro equipo.
+# Si no existe, descarga mysql-connector-j y añádelo en
+# File > Project Structure > Libraries.

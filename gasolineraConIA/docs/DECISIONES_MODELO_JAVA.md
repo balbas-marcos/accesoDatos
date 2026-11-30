@@ -10,6 +10,7 @@ Este documento se redacta **antes** de reorganizar los paquetes, crear las clase
 - Se crea un dominio de ~35 tipos (entidades, `record`s, interfaces *sealed* y enums) que representa las reglas de `CONTEXT.md` **sin SQL, sin conexiones, sin ficheros, sin `Scanner` y sin `System.out`**.
 - Se añade `DemoModalidades` en la capa de UI para demostrar `ENVASADO`, `GRANEL` y el redondeo `HALF_UP`.
 - **No se implementa CRUD JDBC** ni se tocan las consultas, la URL de conexión ni la inicialización de tablas heredadas: `CONTEXT.md` lo prohibe expresamente en Fase 1.
+- La URL, el usuario y la clave de MySQL dejan de estar escritos en el código: `ManejarMySQL` los lee de `db.properties` (apartado 13). No se añade ninguna consulta ni DAO nuevo.
 - Se corrigen los **fallos heredados necesarios para que CSV y JSON vuelvan a funcionar** en `Main` (apartado 3). El resto de comportamientos heredados se conserva sin cambios.
 
 ---
@@ -210,11 +211,66 @@ No se conocen otros fallos heredados que impidan usar CSV y JSON desde `Main`. L
 6. Compilar y ejecutar `DemoModalidades`. Ejecutar `Main` con las opciones 2, 3 y 5 y comprobar que CSV/JSON se leen sin excepciones. Para el alta (opción 1), comprobar que `clientes.json` conserva las fechas de los clientes anteriores y restaurar después los ficheros desde una copia.
 7. No hacer `git commit` ni `git push` hasta que se solicite expresamente.
 
-**Resultado de la verificación ejecutada:** compilación correcta de todos los archivos Java (solo avisos `unchecked` del código heredado). `Main` se ejecutó con las opciones 2, 3 y 5 y mostró los cuatro clientes y los dos pagos con sus fechas y matrículas. El alta de un cliente de prueba (opción 1) conservó las fechas de los cuatro clientes anteriores en `clientes.json`; después se restauraron `src/archivosCSV` y `src/archivosJson` desde una copia y se comprobó que los hashes coincidían con los originales. La prueba por tubería de la opción 1 falla por los dos `Scanner(System.in)` (el de `main` y el de `altaCliente()`), no por la persistencia; se verificó alimentando el proceso paso a paso y queda pendiente la comprobación manual en IntelliJ. El error de conexión a MySQL aparece al arrancar porque el conector no está en el classpath y se aborda en otra tarea.
+**Resultado de la verificación ejecutada:** compilación correcta de todos los archivos Java (solo avisos `unchecked` del código heredado). `Main` se ejecutó con las opciones 2, 3 y 5 y mostró los cuatro clientes y los dos pagos con sus fechas y matrículas. El alta de un cliente de prueba (opción 1) conservó las fechas de los cuatro clientes anteriores en `clientes.json`; después se restauraron `src/archivosCSV` y `src/archivosJson` desde una copia y se comprobó que los hashes coincidían con los originales. La prueba por tubería de la opción 1 falla por los dos `Scanner(System.in)` (el de `main` y el de `altaCliente()`), no por la persistencia; se verificó alimentando el proceso paso a paso y queda pendiente la comprobación manual en IntelliJ.
+
+Para la configuración de MySQL se ejecutó `Main` dos veces: sin `db.properties` (mensaje claro y CSV/JSON operativos) y con un `db.properties` de ejemplo y el conector en el classpath (intento de conexión, error de credenciales esperado y CSV/JSON operativos). `git check-ignore -v` confirmó que `db.properties` está ignorado y `git status` no lo mostró.
 
 ---
 
-## 13. Decisiones abiertas
+## 13. Configuración de la conexión MySQL (`db.properties`)
+
+`ManejarMySQL` ya no contiene URL, usuario ni contraseña. `conectar()` lee `db.properties` de la raíz de `gasolineraConIA` con `java.util.Properties`:
+
+| Clave | Obligatoria | Uso |
+|---|---|---|
+| `db.url` | Sí | URL JDBC, por ejemplo `jdbc:mysql://localhost:3306/gasolineraSQL`. |
+| `db.usuario` | Sí | Usuario de MySQL. |
+| `db.clave` | No | Contraseña; puede quedar vacía en entornos locales. |
+
+Comportamiento:
+
+- Si el fichero no existe, se muestran tres mensajes con la ruta buscada, la instrucción de copiar `db.properties.example` y el aviso de que se continúa sin MySQL. `conectar()` devuelve `null` y **no se lanza ninguna excepción**.
+- Si existe pero falta `db.url` o `db.usuario`, se indica qué claves faltan y se aplica el mismo comportamiento.
+- Si existe y está completo, se llama a `DriverManager.getConnection(...)`. Un fallo de driver, servidor o credenciales se captura como `SQLException` y también devuelve `null`.
+- El fichero se lee como UTF-8 y se acepta aunque el editor lo guarde con BOM; sin ese tratamiento, la primera clave (`db.url`) se leería con un carácter invisible delante y se consideraría ausente.
+- `inicializarBaseDatos()` sale sin hacer nada si la conexión es `null`, de modo que no intenta crear tablas sin conexión.
+- La contraseña no se imprime nunca.
+- La ruta se puede sobreescribir con `-Ddb.properties=<ruta>` para pruebas o configuraciones de IntelliJ; sin esa propiedad se usa `db.properties` del directorio de trabajo.
+
+`db.properties` está en `.gitignore` (`/db.properties`, solo la raíz del proyecto). Se versiona `db.properties.example`, sin credenciales reales:
+
+```properties
+db.url=jdbc:mysql://localhost:3306/gasolineraSQL
+db.usuario=usuario_ejemplo
+db.clave=clave_ejemplo
+
+# Fase 2 (solo documentación, el código todavía no la usa):
+# db.url.tienda=jdbc:mysql://localhost:3306/gasolinera_tienda
+```
+
+### 13.1 ¿Mantener `gasolineraSQL` o pasar a `gasolinera_tienda`?
+
+**Decisión: la conexión heredada se queda en `gasolineraSQL` durante la Fase 1.** `gasolinera_tienda` queda reservada para `sql/01_esquema.sql` y para los DAOs del modelo nuevo.
+
+| | `gasolineraSQL` (elegida) | `gasolinera_tienda` |
+|---|---|---|
+| **Ventajas** | Los DAOs heredados encajan con `clientes(id,nombre,telefono,fecha,matricula)` y `pagos(id,id_cliente,fecha,importe,litros,combustible)`. `inicializarBaseDatos()` sigue creando exactamente las tablas que esperan. No cambia el comportamiento de la práctica anterior ni el de CSV/JSON. Deja `gasolinera_tienda` limpia para los scripts. | Una sola base, alineada con el esquema nuevo. `db.properties` y los scripts apuntan al mismo sitio. Simplifica la Fase 2. |
+| **Inconvenientes** | Conviven dos bases: la heredada y la del modelo nuevo. `db.properties` no apunta a la base que crean los scripts, lo que puede confundir al corregir. En Fase 2 habrá que decidir si se adaptan los DAOs o se migran los datos. | `clientes` de `01_esquema.sql` no tiene `fecha` y usa `codigo_cliente`, `email`, `direccion`...; `pagos` usa `cliente_id` y exige `tipo_operacion`, `venta_id`, `medio_pago`... Los `guardar()` heredados fallarían. `inicializarBaseDatos()` crearía tablas heredadas con `CREATE TABLE IF NOT EXISTS` y `01_esquema.sql` empieza con `DROP DATABASE`, así que las borraría. Corregirlo exigiría adaptar DAOs o retirar la inicialización, fuera del alcance actual. |
+
+La opción elegida encaja con **"convivir con las alternativas anteriores"** del enunciado: la persistencia CSV/JSON y la práctica MySQL anterior siguen funcionando sin cambios, mientras el modelo y los scripts nuevos viven en `gasolinera_tienda` sin mezclarse. Cambiar ahora de base rompería esa convivencia y obligaría a implementar JDBC nuevo, justo lo que esta fase evita.
+
+### 13.2 Driver MySQL en `.idea`
+
+Se conserva **`mysql-connector-j-26.10.0`** y se elimina la referencia a `9.7.0` de `Practica1.iml` y `.idea/libraries/mysql_connector_j_9_7_0.xml`.
+
+- El jar de `26.10.0` existe en la instalación actual: lo aporta el plugin DBNavigator (`...\DBNavigator\driver-packages\mysql-26.10.0\mysql-connector-j-26.10.0.jar`).
+- El jar de `9.7.0` no existe en `...\jdbc-drivers\...`, por lo que esa librería no aportaba nada y solo añadía una segunda entrada al classpath.
+- Esa ruta del plugin **puede no existir en otro equipo**. En ese caso hay que descargar `mysql-connector-j` y añadirlo en *File > Project Structure > Libraries*.
+- No se versiona el jar ni `db.properties`; solo `db.properties.example`, que documenta la dependencia.
+
+---
+
+## 14. Decisiones abiertas
 
 - Raíz de paquetes: `com.gasolinera` (aceptada).
 - `ManejarMySQL` se ubica en `dao` como factoría de conexión; moverlo a un paquete `db` propio es una alternativa si se prefiere una separación aún mayor.
