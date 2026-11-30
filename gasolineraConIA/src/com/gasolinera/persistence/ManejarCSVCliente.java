@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,12 +60,22 @@ public class ManejarCSVCliente implements ILeerEscribir<Cliente> {
             while (linea != null) {
                 if (!linea.isBlank()) {
                     String[] datos = linea.replace(";", "").split(",");
-                    byte id = Byte.parseByte(datos[0]);
+                    byte id = Byte.parseByte(datos[0].trim());
                     String nombre = datos[1].trim();
                     String telefono = datos[2].trim();
-                    String matricula = datos[3].trim();
+                    LocalDate fecha = null;
+                    String matricula;
+                    if (datos.length >= 5) {
+                        String fechaTexto = datos[3].trim();
+                        if (!fechaTexto.isEmpty()) {
+                            fecha = LocalDate.parse(fechaTexto);
+                        }
+                        matricula = datos[4].trim();
+                    } else {
+                        matricula = datos[3].trim();
+                    }
 
-                    clientes.add(new Cliente(id,nombre, telefono, matricula));
+                    clientes.add(new Cliente(id, nombre, telefono, fecha, matricula));
                 }
                 linea = in.readLine();
             }
@@ -82,6 +93,10 @@ public class ManejarCSVCliente implements ILeerEscribir<Cliente> {
 
 
     public String toCSV(Cliente cliente) {
-        return cliente.getID() + "," + cliente.getNombre() + "," + cliente.getTelefono() + "," + cliente.getMatricula();
+        return cliente.getID() + "," +
+                cliente.getNombre() + "," +
+                cliente.getTelefono() + "," +
+                (cliente.getFecha() == null ? "" : cliente.getFecha().toString()) + "," +
+                cliente.getMatricula();
     }
 }

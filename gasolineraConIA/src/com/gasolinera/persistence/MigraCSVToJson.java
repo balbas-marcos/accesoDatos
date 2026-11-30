@@ -19,10 +19,10 @@ public class MigraCSVToJson {
 
 
     public MigraCSVToJson() {
-        this.manejarCSVCliente = new ManejarCSVCliente("src/archivosCSV/clientes.csv");
-        this.manejarJsonCliente = new ManejarJsonCliente("src/archivosJSON/clientes.json");
-        this.manejarCSVPago = new ManejarCSVPago("src/archivosCSV/pagos.csv");
-        this.manejarJsonPago = new ManejarJsonPago("src/archivosJSON/pagos.json");
+        this.manejarCSVCliente = new ManejarCSVCliente("src/archivosCSV");
+        this.manejarJsonCliente = new ManejarJsonCliente("src/archivosJson");
+        this.manejarCSVPago = new ManejarCSVPago("src/archivosCSV");
+        this.manejarJsonPago = new ManejarJsonPago("src/archivosJson");
     }
 
     public void migrarClientes(String rutaCSV, String rutaJson) {

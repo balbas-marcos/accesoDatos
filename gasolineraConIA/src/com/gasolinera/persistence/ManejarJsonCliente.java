@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.sql.Array;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -93,20 +94,34 @@ public class ManejarJsonCliente implements ILeerEscribir<Cliente> {
                 if (!linea.isBlank()) {
                     String[] datos = linea.split(",");
 
-                    String[] datos_dividos = new String[4];
+                    String[] datos_divididos = new String[datos.length];
 
                     for (int i = 0; i < datos.length; i++) {
-                        String[] datos_semidividios = datos[i].split(": ");
-                        datos_dividos[i] = (datos_semidividios[1].replace("\"", "").replace("}", ""));
-
-
+                        String[] datos_semidivididos = datos[i].split(": ");
+                        if (datos_semidivididos.length < 2) {
+                            continue;
+                        }
+                        datos_divididos[i] = datos_semidivididos[1]
+                                .replace("\"", "")
+                                .replace("}", "")
+                                .replace(",", "");
                     }
 
-                    byte id = Byte.parseByte(datos_dividos[0].trim());
-                    String nombre = datos_dividos[1].trim();
-                    String telefono = datos_dividos[2].trim();
-                    String matricula = datos_dividos[3].trim().replace("}", "");
-                    clientes.add(new Cliente(id, nombre, telefono, matricula));
+                    byte id = Byte.parseByte(datos_divididos[0].trim());
+                    String nombre = datos_divididos[1].trim();
+                    String telefono = datos_divididos[2].trim();
+                    LocalDate fecha = null;
+                    String matricula;
+                    if (datos.length >= 5) {
+                        String fechaTexto = datos_divididos[3].trim();
+                        if (!fechaTexto.isEmpty()) {
+                            fecha = LocalDate.parse(fechaTexto);
+                        }
+                        matricula = datos_divididos[4].trim();
+                    } else {
+                        matricula = datos_divididos[3].trim();
+                    }
+                    clientes.add(new Cliente(id, nombre, telefono, fecha, matricula));
 
                 }
             }
@@ -123,6 +138,10 @@ public class ManejarJsonCliente implements ILeerEscribir<Cliente> {
     }
 
     public String toJson(Cliente cliente) {
-        return "{\"id\": " + cliente.getID() + ",\"nombre\": \"" + cliente.getNombre() + "\",\"telefono\": \"" + cliente.getTelefono() + "\", \"matricula\": \"" + cliente.getMatricula() + "\"}";
+        String fechaTexto = cliente.getFecha() == null ? "" : cliente.getFecha().toString();
+        return "{\"id\": " + cliente.getID() + ",\"nombre\": \"" + cliente.getNombre() +
+                "\",\"telefono\": \"" + cliente.getTelefono() +
+                "\",\"fecha\": \"" + fechaTexto +
+                "\", \"matricula\": \"" + cliente.getMatricula() + "\"}";
     }
 }

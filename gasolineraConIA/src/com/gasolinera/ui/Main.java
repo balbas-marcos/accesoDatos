@@ -62,7 +62,7 @@ public class Main {
                         clienteGestion.guardar(cliente);
                         break;
                     case 2:
-                        System.out.printf("%-8s\t%-15s\t%-12s\t%-13s\t%s%n",
+                        System.out.printf("%-8s\t%-15s\t%-12s\t%-13s\t%-15s%n",
                                 "ID", "NOMBRE", "TELEFONO", "FECHA", "MATRICULA");
                         for (Cliente c : clienteGestion.cargarTodos()) {
                             System.out.println(c.toString());
@@ -121,9 +121,26 @@ public class Main {
             } while (!valido);
             valido = false;
 
+            sc.nextLine();
+            do {
+                try {
+                    System.out.print("Introduce tu fecha (dd/MM/aaaa, ENTER para hoy): ");
+                    String fechaString = sc.nextLine().trim();
+                    if (fechaString.isEmpty()) {
+                        fecha = LocalDate.now();
+                    } else {
+                        fecha = LocalDate.parse(fechaString, DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                    }
+                    valido = true;
+                } catch (DateTimeException e) {
+                    System.out.println("ERROR: debe ser \'dd/MM/aaaa\' " + e.getMessage());
+                }
+            } while (!valido);
+            valido = false;
+
             System.out.println("Introduce tu matricula: ");
             String matricula = sc.next().trim();
-            return new Cliente((byte) (gestionCliente.ultimoID() + 1), nombre, telefono, matricula);
+            return new Cliente((byte) (gestionCliente.ultimoID() + 1), nombre, telefono, fecha, matricula);
         } catch (InputMismatchException e) {
             System.out.println("ERROR: " + e.getMessage());
             sc.nextLine().trim();

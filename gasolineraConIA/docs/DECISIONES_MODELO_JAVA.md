@@ -10,7 +10,7 @@ Este documento se redacta **antes** de reorganizar los paquetes, crear las clase
 - Se crea un dominio de ~35 tipos (entidades, `record`s, interfaces *sealed* y enums) que representa las reglas de `CONTEXT.md` **sin SQL, sin conexiones, sin ficheros, sin `Scanner` y sin `System.out`**.
 - Se añade `DemoModalidades` en la capa de UI para demostrar `ENVASADO`, `GRANEL` y el redondeo `HALF_UP`.
 - **No se implementa CRUD JDBC** ni se tocan las consultas, la URL de conexión ni la inicialización de tablas heredadas: `CONTEXT.md` lo prohibe expresamente en Fase 1.
-- Se corrigen **únicamente dos fallos heredados**, los ubicados en `Cliente` y `Pago`. El resto de comportamientos heredados se documentan pero no se modifican.
+- Se corrigen los **fallos heredados necesarios para que CSV y JSON vuelvan a funcionar** en `Main` (apartado 3). El resto de comportamientos heredados se conserva sin cambios.
 
 ---
 
@@ -55,21 +55,33 @@ Ambos implementan `ILeerEscribir<T>` y devuelven los mismos tipos de dominio, pe
 
 ### 2.4. Cómo convive `model` con el código heredado sin acoplarse
 
-- `Cliente` y `Pago` **se trasladan** a `com.gasolinera.model` conservando nombre de clase, constructores, getters/setters, `Comparable`, `toString()` y tipos (`byte`, `double`). Sus únicas diferencias son el `package` y las dos correcciones del apartado 3.
+- `Cliente` y `Pago` **se trasladan** a `com.gasolinera.model` conservando nombre de clase, constructores, getters/setters, `Comparable`, `toString()` y tipos (`byte`, `double`). Sus diferencias son el `package` y las correcciones del apartado 3 que les afectan: matrícula, `fecha` y `toString()` en `Cliente`, y la fecha por defecto en `Pago`.
 - Los manejadores CSV/JSON/MySQL siguen construyendo esos mismos objetos con los mismos argumentos. Por tanto **no hay adaptadores ni conversiones nuevas**: el acoplamiento es únicamente de tipos de dominio, no de infraestructura.
 - Las entidades nuevas (`Estacion`, `Producto`, `Venta`, …) no sustituyen a las heredadas: modelan el negocio de **tienda** descrito en `CONTEXT.md`. Para evitar confusiones se usan nombres explícitos (`ClienteRegistrado`, `PagoTienda`) y se documenta que la unificación con `Cliente`/`Pago` es trabajo de Fase 2, cuando haya DAOs reales.
 - Ninguna clase de `model` llama a `ManejarMySQL`, a `Files`, a `DriverManager` ni imprime por consola. Las validaciones lanzan `IllegalArgumentException` con mensaje descriptivo; quien decide qué hacer con ese error es la capa superior.
 
 ---
 
-## 3. Las dos únicas correcciones funcionales heredadas
+## 3. Correcciones funcionales heredadas
+
+Se recogen aquí todas las correcciones aplicadas al código heredado para que CSV y JSON vuelvan a funcionar en `Main`, sin cambiar el formato de los ficheros ni perder registros existentes. Las dos primeras se hicieron en la reorganización inicial; el resto se incorpora en la revisión de compatibilidad CSV/JSON.
 
 | Clase | Antes | Después | Impacto |
 |---|---|---|---|
-| `model.Cliente` | El constructor recibe `matricula` pero no la asigna: `getMatricula()` devuelve siempre `null`. | Se añade `this.matricula = matricula;` | `ManejarCSVCliente.toCSV`, `ManejarJsonCliente.toJson` y `ManejarMySQLCliente.guardar` pasan a escribir el valor recibido en lugar de `null`. El orden de campos y las firmas no cambian. |
-| `model.Pago` | Tras aplicar el fallback `this.fecha = LocalDate.now()` si `fecha == null`, una última línea `this.fecha = fecha;` vuelve a dejar `null`. | Se elimina esa última asignación. | Un `Pago` creado sin fecha conserva la fecha de hoy; los constructed con fecha explícita siguen igual. `toString()` y `toString_consola()` no cambian. |
+| `model.Cliente` (matrícula) | El constructor recibe `matricula` pero no la asigna: `getMatricula()` devuelve siempre `null`. | Se añade `this.matricula = matricula;` | `ManejarCSVCliente.toCSV`, `ManejarJsonCliente.toJson` y `ManejarMySQLCliente.guardar` escriben el valor recibido en lugar de `null`. |
+| `model.Pago` (fecha) | Tras aplicar el fallback `this.fecha = LocalDate.now()` si `fecha == null`, una última línea `this.fecha = fecha;` vuelve a dejar `null`. | Se elimina esa última asignación. | Un `Pago` creado sin fecha conserva la fecha de hoy; los creados con fecha explícita siguen igual. `toString()` y `toString_consola()` no cambian. |
+| `model.Cliente` (campo `fecha`) | El modelo solo tenía `ID`, `nombre`, `telefono` y `matricula`, aunque el CSV/JSON y la tabla `clientes` seguían usando `fecha`. | Se recupera `LocalDate fecha`, con getter, setter, constructor de 5 parámetros y sobrecarga de 4 que delega con `fecha = null`. | Los manejadores pueden leer y reescribir la fecha. La sobrecarga de 4 parámetros queda sin usos internos y se conserva por compatibilidad. |
+| `model.Cliente` (`toString()`) | Declaraba cinco especificadores de formato y solo pasaba cuatro argumentos; cualquier listado lanzaba `MissingFormatArgumentException`. | Formatea los cinco campos (`ID`, `nombre`, `telefono`, `fecha`, `matricula`); si la fecha es `null` imprime cadena vacía. | Las opciones 2 y 3 de `Main` imprimen clientes y la cabecera de la opción 2 vuelve a incluir `FECHA`. |
+| `ManejarJsonCliente.cargarTodos()` | Reservaba `String[4]` para líneas de 5 campos (`id,nombre,telefono,fecha,matricula`), lo que lanzaba `ArrayIndexOutOfBoundsException`; además dejaba la matrícula en el índice de la fecha. | Dimensiona el array al número real de campos. Con 5 campos lee `fecha` del índice 3 y `matricula` del 4; con 4 campos (formato antiguo de `toJson`) lee `fecha = null` y `matricula` del 3. Limpia `}` y comas sobrantes del último campo. | `cargarTodos()` devuelve los cuatro clientes con su fecha y matrícula correctas. |
+| `ManejarJsonCliente.toJson()` | Escribía solo 4 campos; como `guardar()` reescribe con `TRUNCATE_EXISTING`, dar de alta un cliente borraba la fecha de todos los anteriores. | Escribe los 5 campos en el orden y formato del fichero real: `{"id": ..,"nombre": "..","telefono": "..","fecha": "yyyy-MM-dd", "matricula": ".."}`. Si `fecha` es `null`, escribe `"fecha": ""`. | El alta de un cliente conserva las fechas existentes. Verificado con el cliente de prueba: los cuatro clientes antiguos mantuvieron `2007-02-22`, `2000-02-19`, `2007-08-14` y `2007-08-14`. |
+| `ManejarCSVCliente` | Leía `datos[3]` como matrícula, pero en el CSV heredado el índice 3 es `fecha` y la matrícula está en el 4; además `toCSV()` escribía 4 columnas. | Con 5 columnas lee `fecha` del índice 3 y `matricula` del 4; con 4 columnas (formato antiguo) lee `fecha = null` y `matricula` del 3. `toCSV()` escribe `id,nombre,telefono,yyyy-MM-dd,matricula`, con campo vacío si la fecha es `null`. | Los cuatro clientes de `clientes.csv` se cargan con su matrícula correcta y el formato de escritura coincide con el fichero existente. |
+| `MigraCSVToJson` | Construía los manejadores con rutas de fichero (`src/archivosCSV/clientes.csv`) y con `src/archivosJSON` en mayúsculas; los manejadores añadían su nombre de fichero y buscaban rutas como `src/archivosCSV/pagos.csv/pagos.csv`. | Los cuatro manejadores reciben las carpetas `src/archivosCSV` y `src/archivosJson`. | La carga previa a la migración encuentra los ficheros; en Linux ya no depende de la insensibilidad de mayúsculas de Windows. La lógica de migración no cambia. |
+| `ManejarJsonPago.cargarTodos()` | No ignoraba líneas en blanco; al corregir la ruta, la línea vacía de `pagos.json` provocaba `ArrayIndexOutOfBoundsException` en `split(": ")[1]`. | Se salta las líneas en blanco antes de trocear cada registro. | `Main` puede cargar los pagos al arrancar y la opción 5 muestra los dos pagos existentes. |
+| `PagoGestion.ultimoID()` | Recorría `List<Cliente>` sobre el manejador de pagos; al iterar se insertaba un cast a `Cliente` y saltaba `ClassCastException`. | Recorre `List<Pago>` y usa `Pago.getID()`. | La opción 4 puede calcular el siguiente ID de pago sin fallar. |
 
 `Pago` mantiene `double` en `importe`/`litros` y el mensaje por consola de su validación de combustible: cambiarlos rompería los tres manejadores heredados. El dinero **nuevo** usa `BigDecimal`.
+
+**Compatibilidad con MySQL:** la tabla heredada `clientes` define `fecha VARCHAR(20) NOT NULL` en `ManejarMySQL.inicializarBaseDatos`. Por tanto, un `Cliente` con `fecha == null` no puede guardarse ahí: `ManejarMySQLCliente.guardar()` envía `null` y MySQL lo rechazará. Desde `Main` la fecha siempre se informa (se pide por teclado o se usa `LocalDate.now()` en `altaCliente()`), así que el alta normal no llega a ese caso. La lectura desde MySQL acepta `null` o cadena vacía para no fallar con datos antiguos.
 
 ---
 
@@ -180,17 +192,11 @@ public record Importe(BigDecimal valor) {
 
 ---
 
-## 11. Hallazgos heredados que NO se corrigen en Fase 1
+## 11. Hallazgos heredados: estado tras la revisión
 
-Se dejan constancia para no confundirlos con las dos correcciones autorizadas:
+Los cinco hallazgos que figuraban en este apartado (lectura de 5 campos en JSON/CSV, rutas de `MigraCSVToJson`, `PagoGestion.ultimoID()` y `Cliente.toString()`) están corregidos y documentados en el apartado 3. Durante la verificación apareció además la línea en blanco de `pagos.json`, también corregida.
 
-1. `ManejarJsonCliente.cargarTodos()` declara `String[4]` pero las líneas de `src/archivosJson/clientes.json` tienen 5 campos (`fecha` y `matricula`): al leer esa muestra se produce `ArrayIndexOutOfBoundsException`. Los JSON **generados por el propio manejador** tienen 4 campos y se leen bien.
-2. `ManejarCSVCliente` lee 4 columnas de un CSV de 5 (`id,nombre,telefono,fecha,matricula`), por lo que el campo `fecha` heredado se descarta y la matrícula original no se recupera.
-3. `PagoGestion.ultimoID()` itera un `List<Cliente>` sobre el manejador de pagos; el menú que lo invoca puede fallar en tiempo de ejecución.
-4. `MigraCSVToJson` usa rutas `src/archivosJSON` (mayúsculas) mientras el directorio real es `src/archivosJson`; en Windows funciona por insensibilidad de mayúsculas, en Linux no.
-5. `Cliente.toString()` define cinco especificadores (`%-8d`, `%-15s`, `%-12s`, `%-13s`, `%-15s`) pero solo pasa cuatro argumentos (`ID`, `nombre`, `telefono`, `matricula`). Al invocarlo se lanza `MissingFormatArgumentException`. Se detectó durante la verificación de CSV; el menú heredado que lista clientes también se ve afectado. No se corrige porque no está entre las dos correcciones autorizadas.
-
-Todos pertenecen a la capa de persistencia/servicio heredada. Corregirlos cambiaría formatos o firmas y queda fuera del permiso concedido.
+No se conocen otros fallos heredados que impidan usar CSV y JSON desde `Main`. Las limitaciones que quedan son de alcance de la Fase 1 y no afectan a las rutas verificadas.
 
 ---
 
@@ -198,13 +204,13 @@ Todos pertenecen a la capa de persistencia/servicio heredada. Corregirlos cambia
 
 1. Escribir este documento (hecho).
 2. Crear los paquetes y mover los 16 archivos Java existentes: solo `package` + `import`, sin cambiar SQL, rutas ni formatos.
-3. Aplicar las dos correcciones de `Cliente` y `Pago`.
+3. Aplicar las correcciones del apartado 3.
 4. Crear los tipos de dominio y `DemoModalidades`.
 5. Compilar desde la raíz de `gasolineraConIA` con `javac -encoding UTF-8` (no hace falta el conector en tiempo de compilación porque el código solo usa JDBC estándar).
-6. Ejecutar `DemoModalidades` y una comprobación aislada de CSV/JSON en un directorio temporal: escribir y releer `Cliente`/`Pago`, comprobar que la matrícula ya se conserva, que el fallback de fecha funciona y que el orden de campos de `toCSV`/`toJson` es el de siempre. No se ejecuta `Main` porque llama a `ManejarMySQL.inicializarBaseDatos()` y no hay driver MySQL en el classpath.
+6. Compilar y ejecutar `DemoModalidades`. Ejecutar `Main` con las opciones 2, 3 y 5 y comprobar que CSV/JSON se leen sin excepciones. Para el alta (opción 1), comprobar que `clientes.json` conserva las fechas de los clientes anteriores y restaurar después los ficheros desde una copia.
 7. No hacer `git commit` ni `git push` hasta que se solicite expresamente.
 
-**Resultado de la verificación ejecutada:** compilación correcta de 50 archivos Java (solo avisos `unchecked` del código heredado); `DemoModalidades` ejecutada con éxito; 14 comprobaciones CSV/JSON correctas en un directorio temporal. Los ficheros reales de `src/archivosCSV` y `src/archivosJson` no se modificaron. Durante la verificación apareció el hallazgo heredado n.º 5 del apartado 11, que se documenta y no se corrige.
+**Resultado de la verificación ejecutada:** compilación correcta de todos los archivos Java (solo avisos `unchecked` del código heredado). `Main` se ejecutó con las opciones 2, 3 y 5 y mostró los cuatro clientes y los dos pagos con sus fechas y matrículas. El alta de un cliente de prueba (opción 1) conservó las fechas de los cuatro clientes anteriores en `clientes.json`; después se restauraron `src/archivosCSV` y `src/archivosJson` desde una copia y se comprobó que los hashes coincidían con los originales. La prueba por tubería de la opción 1 falla por los dos `Scanner(System.in)` (el de `main` y el de `altaCliente()`), no por la persistencia; se verificó alimentando el proceso paso a paso y queda pendiente la comprobación manual en IntelliJ. El error de conexión a MySQL aparece al arrancar porque el conector no está en el classpath y se aborda en otra tarea.
 
 ---
 

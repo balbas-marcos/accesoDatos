@@ -13,14 +13,15 @@ public class ManejarMySQLCliente implements ILeerEscribir<Cliente> {
 
     @Override
     public void guardar(Cliente cliente) {
-        String sqlInsert = "INSERT INTO clientes (nombre, telefono, matricula) VALUES (?, ?, ?)";
+        String sqlInsert = "INSERT INTO clientes (nombre, telefono, fecha, matricula) VALUES (?, ?, ?, ?)";
 
         try (Connection conexion = ManejarMySQL.conectar();
              PreparedStatement pstmt = conexion.prepareStatement(sqlInsert)) {
 
             pstmt.setString(1, cliente.getNombre());
             pstmt.setString(2, cliente.getTelefono());
-            pstmt.setString(3, cliente.getMatricula());
+            pstmt.setString(3, cliente.getFecha() == null ? null : cliente.getFecha().toString());
+            pstmt.setString(4, cliente.getMatricula());
 
             pstmt.executeUpdate();
             System.out.println("Cliente guardado en MySQL con éxito.");
@@ -43,9 +44,13 @@ public class ManejarMySQLCliente implements ILeerEscribir<Cliente> {
                 int id = rs.getInt("id");
                 String nombre = rs.getString("nombre");
                 String telefono = rs.getString("telefono");
+                String fechaTexto = rs.getString("fecha");
+                LocalDate fecha = (fechaTexto == null || fechaTexto.isBlank())
+                        ? null
+                        : LocalDate.parse(fechaTexto);
                 String matricula = rs.getString("matricula");
 
-                leidos.add(new Cliente((byte) id, nombre, telefono, matricula));
+                leidos.add(new Cliente((byte) id, nombre, telefono, fecha, matricula));
             }
         } catch (SQLException e) {
             System.err.println("ERROR al leer clientes de MySQL: " + e.getMessage());

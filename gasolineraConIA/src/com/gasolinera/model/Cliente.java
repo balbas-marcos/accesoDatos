@@ -8,14 +8,20 @@ public class Cliente implements Comparable<Cliente> {
     byte ID = 0;
     String nombre;
     String telefono;
+    LocalDate fecha;
     String matricula;
 
 
-    public Cliente(byte ID, String nombre, String telefono, String matricula) {
+    public Cliente(byte ID, String nombre, String telefono, LocalDate fecha, String matricula) {
         this.ID = ID;
         this.nombre = nombre.trim();
         this.telefono = telefono.trim();
+        this.fecha = fecha;
         this.matricula = matricula;
+    }
+
+    public Cliente(byte ID, String nombre, String telefono, String matricula) {
+        this(ID, nombre, telefono, null, matricula);
     }
 
 
@@ -41,6 +47,14 @@ public class Cliente implements Comparable<Cliente> {
 
     public void setTelefono(String telefono) {
         this.telefono = telefono;
+    }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(LocalDate fecha) {
+        this.fecha = fecha;
     }
 
     public String getMatricula() {
@@ -70,7 +84,7 @@ public class Cliente implements Comparable<Cliente> {
     @Override
     public String toString() {
         return String.format("%-8d\t%-15s\t%-12s\t%-13s\t%-15s",
-                ID, nombre, telefono, matricula);
+                ID, nombre, telefono, fecha == null ? "" : fecha.toString(), matricula);
     }
 
 }

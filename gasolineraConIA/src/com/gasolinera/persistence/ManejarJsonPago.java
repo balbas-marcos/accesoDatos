@@ -86,6 +86,9 @@ public class ManejarJsonPago implements ILeerEscribir<Pago> {
             in.readLine();
             in.readLine();
             while((linea = in.readLine()) != null && !linea.trim().equals("}") && !linea.trim().equals("]")) {
+                if (linea.isBlank()) {
+                    continue;
+                }
                 String[] datos = linea.split(",");
                 String[] datos_divididos = new String[6];
                 for(int i = 0; i < datos.length; i++){
