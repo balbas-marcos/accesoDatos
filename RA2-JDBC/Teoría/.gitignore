@@ -1,0 +1,11 @@
+# Datos internos de MySQL: no se versionan (se regeneran con docker compose + el dump)
+mysql-data/
+
+# Artefactos locales de Gradle / IntelliJ
+.gradle/
+build/
+.idea/
+
+# Bases SQLite locales generadas al ejecutar los ejemplos
+data/
+*.sqlite

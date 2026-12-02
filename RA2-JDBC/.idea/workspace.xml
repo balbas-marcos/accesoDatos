@@ -5,43 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="06550e47-7871-4488-acab-be29d20c56d4" name="Changes" comment="con base de datos">
-      <change afterPath="$PROJECT_DIR$/../Examen_RA1_Proyecto_Alumno/Examen_RA1_Proyecto_Alumno/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Practica1/.idea/dataSources.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Practica1/.idea/libraries/mysql_connector_j_9_7_0.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Practica1/src/ManejarSQLCliente.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Practica1/src/ManejarSQLPago.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Practica1/src/MySQL.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/db-forest-config.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradlew.bat" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/settings.gradle.kts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/sql/mysql/01-esquema.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/sql/mysql/02-datos.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/sql/sqlite/01-esquema.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/sql/sqlite/02-datos.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/es/iesluisbraille/accesodatos/jardin/bloque02/ErrorDeConexion.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/es/iesluisbraille/accesodatos/jardin/bloque02/MetadatosSqlite.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/es/iesluisbraille/accesodatos/jardin/bloque02/PrimeraConexionMysql.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/es/iesluisbraille/accesodatos/jardin/bloque02/PrimeraConexionSqlite.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/es/iesluisbraille/accesodatos/jardin/bloque02/ConexionSqliteTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tools/generar_datos.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tools/preparar_sqlite.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tools/validar_sqlite.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Practica1/Practica1.iml" beforeDir="false" afterPath="$PROJECT_DIR$/../Practica1/Practica1.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Practica1/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Practica1/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AGENTS.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/botanico.sqlite" beforeDir="false" afterPath="$PROJECT_DIR$/botanico.sqlite" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,8 +18,7 @@
   </component>
   <component name="DatabaseLocalColorSettings">
     <colors>
-      <entry key="4ced98f6-5a6c-4069-b660-10080f4fdc20" value="" />
-      <entry key="58ceec71-a106-46bf-889e-9c3adeff6051" value="" />
+      <entry key="aa6d5605-2185-46c5-a023-ca4c337dd153" value="" />
     </colors>
   </component>
   <component name="ExternalProjectsData">
@@ -93,61 +60,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.018355544161463" />
-      <entry key="MS500" value="1.9286946104009122" />
-      <entry key="S2" value="3.8639229587421835" />
-      <entry key="S5" value="5.16018320075276" />
-      <entry key="S10" value="5.9182408265337" />
-      <entry key="S30" value="6.657367138432889" />
-      <entry key="S60" value="7.227390525963778" />
-      <entry key="M2" value="8.038395817480339" />
-      <entry key="M5" value="9.015160686698009" />
-      <entry key="M10" value="9.715829664767107" />
-      <entry key="M15" value="10.300641011812472" />
-      <entry key="M30" value="11.60653581102101" />
-      <entry key="H1" value="12.884364382551414" />
-      <entry key="H2" value="13.806405838427727" />
-      <entry key="H4" value="14.364314428212564" />
-      <entry key="D1" value="14.888169577655805" />
-      <entry key="W1" value="14.983873406487133" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000000000078" />
+      <entry key="S2" value="1.000979975549294" />
+      <entry key="S5" value="1.1832607871816128" />
+      <entry key="S10" value="2.277552308931189" />
+      <entry key="S30" value="6.005437687527541" />
+      <entry key="S60" value="8.349970023599276" />
+      <entry key="M2" value="10.3498398847197" />
+      <entry key="M5" value="12.239683659464987" />
+      <entry key="M10" value="13.297518807645929" />
+      <entry key="M15" value="14.006745557455787" />
+      <entry key="M30" value="15.44364952308269" />
+      <entry key="H1" value="16.79527672203301" />
+      <entry key="H2" value="17.759120041157942" />
+      <entry key="H4" value="18.339843704798128" />
+      <entry key="D1" value="18.883961708753947" />
+      <entry key="W1" value="18.98326890641232" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.073042392952259E-6" />
-      <entry key="MS500" value="0.08510508608455691" />
-      <entry key="S2" value="0.8515010027369297" />
-      <entry key="S5" value="1.4128548849845537" />
-      <entry key="S10" value="1.6793172148925117" />
-      <entry key="S30" value="1.9418470019878926" />
-      <entry key="S60" value="2.3454197913926715" />
-      <entry key="M2" value="3.0671290214069558" />
-      <entry key="M5" value="3.992255356942846" />
-      <entry key="M10" value="4.445720196993804" />
-      <entry key="M15" value="4.61824439188542" />
-      <entry key="M30" value="4.802723092559629" />
-      <entry key="H1" value="4.89970674410751" />
-      <entry key="H2" value="4.9494325846715626" />
-      <entry key="H4" value="4.974610196260364" />
-      <entry key="D1" value="4.99575355352371" />
-      <entry key="W1" value="4.999393001025775" />
+      <entry key="MS100" value="2.8398528173980182E-86" />
+      <entry key="MS500" value="7.828449049324965E-18" />
+      <entry key="S2" value="7.685681583623712E-5" />
+      <entry key="S5" value="0.04086039121380968" />
+      <entry key="S10" value="0.3461816619429504" />
+      <entry key="S30" value="1.4845478852420602" />
+      <entry key="S60" value="2.3743438770933682" />
+      <entry key="M2" value="3.424433488777099" />
+      <entry key="M5" value="4.659436885277991" />
+      <entry key="M10" value="5.260879783627917" />
+      <entry key="M15" value="5.490339824018127" />
+      <entry key="M30" value="5.736267848041946" />
+      <entry key="H1" value="5.865820664441075" />
+      <entry key="H2" value="5.932320662214978" />
+      <entry key="H4" value="5.96601146928285" />
+      <entry key="D1" value="5.994314445860568" />
+      <entry key="W1" value="5.999187266994432" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9065610532590775" />
-      <entry key="MS500" value="1.8836853152923176" />
-      <entry key="S2" value="4.388976922393393" />
-      <entry key="S5" value="6.3379310131278155" />
-      <entry key="S10" value="7.452267668570001" />
-      <entry key="S30" value="8.540838902307582" />
-      <entry key="S60" value="9.535597767459162" />
-      <entry key="M2" value="11.079867267314786" />
-      <entry key="M5" value="12.993569991431722" />
-      <entry key="M10" value="14.153630117829907" />
-      <entry key="M15" value="14.913256775752151" />
-      <entry key="M30" value="16.406173216945643" />
-      <entry key="H1" value="17.782425255063977" />
-      <entry key="H2" value="18.754982722167977" />
-      <entry key="H4" value="19.338487467201507" />
-      <entry key="D1" value="19.88384887063687" />
-      <entry key="W1" value="19.983255763037945" />
+      <entry key="MS100" value="0.008668511500530038" />
+      <entry key="MS500" value="0.38689124838562017" />
+      <entry key="S2" value="0.7895149889444579" />
+      <entry key="S5" value="1.1186326171393022" />
+      <entry key="S10" value="2.5279113769651635" />
+      <entry key="S30" value="7.411223129548579" />
+      <entry key="S60" value="10.66728858928542" />
+      <entry key="M2" value="13.735486546305024" />
+      <entry key="M5" value="16.878812034973567" />
+      <entry key="M10" value="18.5469637942393" />
+      <entry key="M15" value="19.48904162630028" />
+      <entry key="M30" value="21.175584922965413" />
+      <entry key="H1" value="22.658817274878658" />
+      <entry key="H2" value="23.690264951985284" />
+      <entry key="H4" value="24.30525722331068" />
+      <entry key="D1" value="24.87817498489177" />
+      <entry key="W1" value="24.982441682012336" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -159,43 +126,46 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Database Script.02-datos.sql.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.RA2-JDBC [:es.iesluisbraille.accesodatos.jardin.bloque02.ErrorDeConexion.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.RA2-JDBC [:es.iesluisbraille.accesodatos.jardin.bloque02.MetadatosSqlite.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.RA2-JDBC [:es.iesluisbraille.accesodatos.jardin.bloque02.PrimeraConexionMysql.main()].executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;gasolineraMySQL&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Users/Alumno Mañana/marcos/repositorios/ADV2/RA2-JDBC&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;settings.sync&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Database Script.01-esquema.sql.executor": "Run",
+    "Database Script.02-datos.sql.executor": "Run",
+    "Gradle.RA2-JDBC [:es.iesluisbraille.accesodatos.jardin.bloque02.ErrorDeConexion.main()].executor": "Run",
+    "Gradle.RA2-JDBC [:es.iesluisbraille.accesodatos.jardin.bloque02.MetadatosSqlite.main()].executor": "Run",
+    "Gradle.RA2-JDBC [:es.iesluisbraille.accesodatos.jardin.bloque02.PrimeraConexionMysql.main()].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Users/Alumno Mañana/marcos/repositorios/accesoDatos/RA2-JDBC",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "settings.sync",
+    "to.speed.mode.migration.done": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;sqlite&quot;,
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "sqlite",
+      "mysql"
     ],
-    &quot;RunConfigurationTargetLRU&quot;: [
-      &quot;4ced98f6-5a6c-4069-b660-10080f4fdc20&quot;
+    "RunConfigurationTargetLRU": [
+      "aa6d5605-2185-46c5-a023-ca4c337dd153",
+      "4ced98f6-5a6c-4069-b660-10080f4fdc20"
     ]
   }
-}</component>
+}]]></component>
   <component name="RunAnythingCache">
     <myKeys>
       <visibility group="Gradle Tasks" flag="true" />
@@ -210,7 +180,7 @@
       <visibility group="yarn" flag="true" />
     </myKeys>
   </component>
-  <component name="RunManager" selected="Database Script.02-datos.sql (1)">
+  <component name="RunManager" selected="Database Script.02-datos.sql">
     <configuration name="MetadatosSQLite" type="Application" factoryName="Application">
       <option name="ALTERNATIVE_JRE_PATH" value="21" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -250,9 +220,21 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="01-esquema.sql" type="DatabaseScript" editBeforeRun="true" temporary="true" nameIsGenerated="true">
+      <script-file value="$PROJECT_DIR$/Teoría/sql/sqlite/01-esquema.sql" />
+      <script-mode>FILE</script-mode>
+      <data-source id="aa6d5605-2185-46c5-a023-ca4c337dd153" />
+      <method v="2" />
+    </configuration>
     <configuration name="02-datos.sql (1)" type="DatabaseScript" editBeforeRun="true" temporary="true" nameIsGenerated="true">
       <script-file value="$PROJECT_DIR$/sql/mysql/02-datos.sql" />
       <script-mode>FILE</script-mode>
+      <method v="2" />
+    </configuration>
+    <configuration name="02-datos.sql" type="DatabaseScript" editBeforeRun="true" temporary="true">
+      <script-file value="$PROJECT_DIR$/Teoría/sql/sqlite/02-datos.sql" />
+      <script-mode>FILE</script-mode>
+      <data-source id="aa6d5605-2185-46c5-a023-ca4c337dd153" />
       <method v="2" />
     </configuration>
     <configuration name="02-datos.sql" type="DatabaseScript" editBeforeRun="true" temporary="true" nameIsGenerated="true">
@@ -266,11 +248,14 @@
       <item itemvalue="Application.MySQLite" />
       <item itemvalue="Application.MySQL" />
       <item itemvalue="Application.MySQLErrorConexion" />
+      <item itemvalue="Database Script.01-esquema.sql" />
       <item itemvalue="Database Script.02-datos.sql (1)" />
       <item itemvalue="Database Script.02-datos.sql" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Database Script.02-datos.sql" />
+        <item itemvalue="Database Script.01-esquema.sql" />
         <item itemvalue="Database Script.02-datos.sql (1)" />
         <item itemvalue="Database Script.02-datos.sql" />
       </list>
